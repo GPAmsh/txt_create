@@ -31,12 +31,46 @@
   min-height: 85px;
 }
 
-#tab-manuscript #ms-content {
+#tab-manuscript .ms-content {
   min-height: 160px;
 }
 
-#tab-manuscript #ms-image {
+#tab-manuscript .ms-image {
   min-height: 75px;
+}
+
+#tab-manuscript .ms-entry {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 14px;
+}
+
+#tab-manuscript .ms-entry:first-child {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+#tab-manuscript .ms-entry h3 {
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+
+#tab-manuscript .ms-check {
+  font-size: 12px;
+}
+
+#tab-manuscript .ms-need {
+  display: block;
+  margin-top: 3px;
+}
+
+#tab-manuscript .ms-need[hidden] {
+  display: none;
+}
+
+#tab-manuscript input.ms-bad {
+  border-color: var(--danger);
 }
 
 #tab-manuscript .ms-status {
