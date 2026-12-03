@@ -68,9 +68,10 @@
 <section class="tab" id="tab-manuscript">
   <div class="card mb-20">
     <h2>원고 자동 전달 · 시트 한 행 붙여넣기</h2>
-    <p class="muted">스프레드시트에서 한 행을 복사해 붙여넣으세요. 사용할 열을 연결하면 사진 URL·제목·본문을 자동 추출합니다. 첫 번째 행만 전송하며, 전송 전 내용을 수정할 수 있습니다.</p>
+    <p class="muted">스프레드시트에서 한 행을 복사해 붙여넣으세요. 사용할 열을 연결하면 사진 URL·제목·본문을 자동 추출합니다. 여러 행을 붙여넣으면 행마다 원고가 따로 만들어지며, 전송 전 내용을 수정할 수 있습니다.</p>
     <textarea id="ms-paste" class="paste-in" placeholder="Google Sheets/Excel에서 한 행을 복사(Ctrl+C)한 뒤 이곳에 붙여넣으세요 (Ctrl+V)"></textarea>
     <div class="row mt-6"><span class="muted" id="ms-summary"></span><span class="spacer"></span><button class="btn" id="ms-clear">행 데이터 지우기</button></div>
+    <div class="ms-status muted" id="ms-status" role="status" aria-live="polite"></div>
   </div>
   <div class="card mb-20">
     <h2>열 연결 (설정은 현재 브라우저에만 보관)</h2>
@@ -85,16 +86,12 @@
   </div>
   <div class="card">
     <h2>전송할 원고 미리보기</h2>
-    <div class="ms-preview">
-      <label>주문번호 <input id="ms-order" placeholder="주문번호 (필수)"></label>
-      <label>상품명 <input id="ms-item" list="ms-item-values" placeholder="인스타원고포스팅"><datalist id="ms-item-values"><option value="인스타원고포스팅"><option value="스레드원고포스팅"><option value="트위터원고포스팅"><option value="페이스북원고포스팅"><option value="블로그원고포스팅"></datalist></label>
-      <label class="ms-full">사진파일 주소 (여러 개면 줄마다 하나씩)<textarea id="ms-image" placeholder="https://.../photo.jpg"></textarea></label>
-      <label class="ms-full">원고제목 <input id="ms-title" placeholder="원고 제목"></label>
-      <label class="ms-full">원고내용 <textarea id="ms-content" placeholder="원고 본문"></textarea></label>
-      <label class="ms-full">전송 암호 (저장하지 않음) <input type="password" autocomplete="off" id="ms-password" placeholder="Vercel MANUSCRIPT_WEB_PASSWORD 값"></label>
+    <p class="muted">붙여넣은 행마다 원고가 하나씩 만들어지고, 원고마다 따로 전송합니다. 전송 전에 주문번호와 내용을 다시 확인합니다.</p>
+    <div class="ms-preview mb-20">
+      <label class="ms-full">전송 암호 (모든 원고 공통, 저장하지 않음) <input type="password" autocomplete="off" id="ms-password" placeholder="Vercel MANUSCRIPT_WEB_PASSWORD 값"></label>
     </div>
-    <div class="row mt-12"><button class="btn primary" id="ms-send">원고 서버에 전송</button><span class="muted">전송 전에 주문번호와 내용을 다시 확인합니다.</span></div>
-    <div class="ms-status muted" id="ms-status" role="status" aria-live="polite"></div>
+    <datalist id="ms-item-values"><option value="인스타원고포스팅"><option value="스레드원고포스팅"><option value="트위터원고포스팅"><option value="페이스북원고포스팅"><option value="블로그원고포스팅"></datalist>
+    <div id="ms-entries"></div>
   </div>
 </section>
 
