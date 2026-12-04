@@ -16,16 +16,25 @@
   <h1>GPA Tool</h1>
   <nav>
     <button data-tab="make" class="on">문구 만들기</button>
-    <button data-tab="paste">시트 붙여넣기</button>
     <button data-tab="manuscript">원고포스팅 세팅</button>
     <button data-tab="date">날짜 목록</button>
-    <button data-tab="tpl">양식 편집</button>
-    <button data-tab="vars">변수 설정</button>
     <button data-tab="adid">ADID 중복 검사</button>
     <button data-tab="qty">수치 대조(공사중)</button>
   </nav>
+  <div class="hdr-actions">
+    <button class="hbtn" id="exportData" title="백업 파일로 내보내기" aria-label="백업 파일로 내보내기"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>백업 내보내기</span></button>
+    <button class="hbtn" id="importData" title="백업 불러오기" aria-label="백업 불러오기"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9M7 14l5-5 5 5M5 3h14"/></svg><span>백업 불러오기</span></button>
+    <input type="file" id="importFile" accept=".json" hidden>
+  </div>
 </header>
 <main>
+  <!-- 문구 만들기 하위 메뉴: 문구 만들기·시트 붙여넣기·양식 편집·변수 설정 탭이 열려 있을 때만 보임 -->
+  <nav class="subnav" aria-label="문구 만들기 메뉴">
+    <button data-tab="make">문구 만들기</button>
+    <button data-tab="paste">시트 붙여넣기</button>
+    <button data-tab="tpl">양식 편집</button>
+    <button data-tab="vars">변수 설정</button>
+  </nav>
   <!-- 문구 만들기 -->
   <section class="tab on" id="tab-make">
     <div class="grid">
@@ -117,7 +126,7 @@
   <!-- 양식 편집 -->
   <section class="tab" id="tab-tpl"><div class="card"><h2>저장 슬롯 (1~18)</h2><div class="slots" id="slotList"></div><div class="grid"><div><label class="field"><span>슬롯 <b id="tplNo"></b> 이름</span><input id="tplName" placeholder="예: 주문 준비 안내"></label><div class="muted mb-4">클릭하면 커서 위치에 변수가 들어갑니다</div><div class="chips" id="tplChips"></div><label class="field"><textarea id="tplBody" placeholder="안녕하세요!~ 주문하신 (c) 준비되었습니다.&#10;총주문수량: (d)"></textarea></label><div class="row"><button class="btn primary" id="tplSave">저장</button><button class="btn" id="tplRevert">되돌리기</button><span class="dirty" id="tplDirty"></span><span class="spacer"></span><button class="btn danger" id="tplClear">슬롯 비우기</button></div></div><div><div class="muted mb-4">미리보기 (현재 입력값 기준)</div><div class="output" id="tplPreview"></div></div></div></div></section>
   <!-- 변수 설정 -->
-  <section class="tab" id="tab-vars"><div class="card"><h2>변수 목록 <span class="muted" id="varCount"></span></h2><table><thead><tr><th>변수</th><th>이름(설명)</th><th>종류</th><th>최소</th><th>최대</th><th></th></tr></thead><tbody id="varRows"></tbody></table><div class="row mt-12"><button class="btn" id="addVar">+ 변수 추가</button><span class="spacer"></span><button class="btn" id="exportData">백업 파일로 내보내기</button><button class="btn" id="importData">백업 불러오기</button><input type="file" id="importFile" accept=".json" hidden></div></div><div class="card mt-20"><h2>특수변수</h2><table><thead><tr><th>변수</th><th>이름</th><th>동작</th><th>설정</th></tr></thead><tbody id="specialRows"></tbody></table><p class="muted">특수변수는 이름을 바꾸거나 삭제할 수 없습니다. 양식에는 일반 변수처럼 <b>(변수)</b>로 넣습니다.</p></div></section>
+  <section class="tab" id="tab-vars"><div class="card"><h2>변수 목록 <span class="muted" id="varCount"></span></h2><table><thead><tr><th>변수</th><th>이름(설명)</th><th>종류</th><th>최소</th><th>최대</th><th></th></tr></thead><tbody id="varRows"></tbody></table><div class="row mt-12"><button class="btn" id="addVar">+ 변수 추가</button></div></div><div class="card mt-20"><h2>특수변수</h2><table><thead><tr><th>변수</th><th>이름</th><th>동작</th><th>설정</th></tr></thead><tbody id="specialRows"></tbody></table><p class="muted">특수변수는 이름을 바꾸거나 삭제할 수 없습니다. 양식에는 일반 변수처럼 <b>(변수)</b>로 넣습니다.</p></div></section>
   <!-- ADID 중복 검사 (js/adid-check.js, 처음 열 때 불러옴) -->
   <section class="tab" id="tab-adid">
     <div class="tload" id="adid-loading">탭을 열면 불러옵니다</div>
